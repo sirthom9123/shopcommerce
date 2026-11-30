@@ -32,6 +32,7 @@ require_once get_template_directory() . '/inc/gaming.php';
 require_once get_template_directory() . '/inc/deals.php';
 require_once get_template_directory() . '/inc/account.php';
 require_once get_template_directory() . '/inc/order-status.php';
+require_once get_template_directory() . '/inc/payfast-redirect.php';
 
 add_action( 'after_setup_theme', 'qr_minimal_store_setup' );
 function qr_minimal_store_setup() {
