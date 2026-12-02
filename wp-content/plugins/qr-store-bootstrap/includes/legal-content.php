@@ -4,6 +4,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Public business details (confirmed by Tshiamo, 2 Dec 2026). Single source for the
+ * legal pages, Contact/About pages and the theme footer.
+ * 'hours' and 'response' are shown on the Contact page and Terms; empty values are skipped.
+ *
+ * @return array<string, string>
+ */
+function qr_store_business() {
+	return array(
+		'company'      => 'Yehuda Solutions (Pty) Ltd',
+		'trading_as'   => 'Y-Store',
+		'reg_no'       => '2026/092132/07',
+		'phone'        => '064 513 3490',
+		'phone_intl'   => '+27 64 513 3490',
+		'whatsapp_url' => 'https://wa.me/27645133490',
+		'street'       => '22 Etienne Street, Equestria',
+		'city'         => 'Pretoria',
+		'postcode'     => '0054',
+		'hours'        => '8:00 to 17:00, Monday to Friday',
+		'response'     => 'Payments made before 13:00 on a working day are processed the same day and sent out the following day.',
+	);
+}
+
+/**
+ * @return string e.g. "22 Etienne Street, Equestria, Pretoria, 0054"
+ */
+function qr_store_business_address() {
+	$b = qr_store_business();
+	return $b['street'] . ', ' . $b['city'] . ', ' . $b['postcode'];
+}
+
+/**
  * Public contact mailboxes.
  *
  * @return array<string, string>
@@ -41,6 +72,7 @@ function qr_store_legal_mailto( $kind = 'store' ) {
  * @return array<string, string>
  */
 function qr_store_legal_context() {
+	$biz = qr_store_business();
 	$terms_id   = (int) get_option( 'woocommerce_terms_page_id' );
 	$returns_id = (int) get_option( 'woocommerce_refund_returns_page_id' );
 	$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
@@ -57,6 +89,12 @@ function qr_store_legal_context() {
 		'returns_html' => qr_store_legal_mailto( 'returns' ),
 		'officer_html' => qr_store_legal_mailto( 'officer' ),
 		'region'       => 'Gauteng, South Africa',
+		'company_line' => esc_html( $biz['company'] . ' t/a ' . $biz['trading_as'] . ' · Reg. ' . $biz['reg_no'] . ' · ' . qr_store_business_address() ),
+		'phone_html'   => '<a href="' . esc_url( 'tel:' . preg_replace( '/\s+/', '', $biz['phone_intl'] ) ) . '">' . esc_html( $biz['phone'] ) . '</a>',
+		'whatsapp_html' => '<a href="' . esc_url( $biz['whatsapp_url'] ) . '" rel="noopener">WhatsApp ' . esc_html( $biz['phone'] ) . '</a>',
+		'reg_no'       => esc_html( $biz['reg_no'] ),
+		'address'      => esc_html( qr_store_business_address() ),
+		'contact_url'  => esc_url( home_url( '/contact/' ) ),
 		'effective'    => '21 October 2026',
 		'terms_url'    => esc_url( $terms_url ),
 		'returns_url'  => esc_url( $returns_url ),
@@ -98,12 +136,13 @@ function qr_store_legal_html_terms( $ctx ) {
 
 	return <<<HTML
 <p class="legal-meta">Effective {$ctx['effective']}</p>
+<p class="legal-meta">{$ctx['company_line']}</p>
 <div class="legal-note">
 <p>These Platform Terms apply when you use {$ctx['store']}, the online shop operated by {$ctx['operator']}. They do not take away rights you have under South African law, including the Consumer Protection Act 68 of 2008 (CPA), the Electronic Communications and Transactions Act 25 of 2002 (ECTA), and the Protection of Personal Information Act 4 of 2013 (POPIA).</p>
 </div>
 <h2>1. Who we are</h2>
 <p>{$ctx['store']} is an online store for lifestyle gadgets, home electronics, and related accessories. We operate from {$ctx['region']}.</p>
-<p>Contact us by topic: general store enquiries {$ctx['store_html']}; orders {$ctx['orders_html']}; returns {$ctx['returns_html']}.</p>
+<p>Contact us by topic: general store enquiries {$ctx['store_html']}; orders {$ctx['orders_html']}; returns {$ctx['returns_html']}. You can also call or {$ctx['whatsapp_html']}. Our address is {$ctx['address']}.</p>
 <h2>2. Agreement</h2>
 <p>By browsing the Store, creating an account, or placing an order, you agree to these terms and to our <a href="{$ctx['privacy_url']}">Privacy Policy</a> and <a href="{$ctx['returns_url']}">Returns Policy</a>.</p>
 <p>We may update these terms from time to time. The effective date above is the current version. Changes apply to orders placed after the updated terms are published, unless the law requires otherwise.</p>
@@ -122,7 +161,7 @@ function qr_store_legal_html_terms( $ctx ) {
 <p>You pay through the methods shown at checkout. Card and Instant EFT payments are processed by PayFast, a South African payment service provider. We do not store your full card number on our servers. Until payment clears, we may withhold dispatch.</p>
 <p>Through PayFast you may also be able to pay with Mobicred or a store card (RCS). These are credit products offered by Mobicred and RCS, not by {$ctx['operator']}; we are not a credit provider. Credit is subject to the provider's own approval, terms, and fees, and any credit agreement is between you and that provider. Our prices are the same whichever payment method you use.</p>
 <h2 id="delivery">8. Delivery</h2>
-<p>We deliver within South Africa. For every order, delivery is <strong>R50</strong> when the cart subtotal shown at checkout is under R2&nbsp;500, and <strong>free</strong> when that subtotal is R2&nbsp;500 or more. Typical delivery is <strong>2–3 working days</strong> after dispatch, depending on your area and the courier.</p>
+<p>We deliver within South Africa. For every order, delivery is <strong>R50</strong> when the cart subtotal shown at checkout is under R2&nbsp;500, and <strong>free</strong> when that subtotal is R2&nbsp;500 or more. Orders paid before 13:00 on a working day are processed the same day and sent out the following day. Typical delivery is <strong>2–3 working days</strong> after dispatch, depending on your area and the courier.</p>
 <p>Working days exclude weekends and South African public holidays. Times are estimates, not guarantees. Events outside our reasonable control — including courier disruption, severe weather, or load-shedding affecting depots — can delay delivery.</p>
 <p>You must provide a complete, deliverable address. Risk in the goods passes when they are delivered to that address (or collected, if collection is arranged). Please check the parcel on arrival and tell us promptly if it arrived damaged or incomplete.</p>
 <h2>9. Returns, refunds, and quality</h2>
@@ -152,6 +191,7 @@ function qr_store_legal_html_terms( $ctx ) {
 <p>Questions about these terms or the Store generally: {$ctx['store_html']}.</p>
 <p>Questions about an order you have placed: {$ctx['orders_html']}.</p>
 <p>Returns and warranty queries: {$ctx['returns_html']}.</p>
+<p>Phone or WhatsApp: {$ctx['phone_html']}. Address: {$ctx['address']}.</p>
 {$cross}
 HTML;
 }
@@ -165,6 +205,7 @@ function qr_store_legal_html_returns( $ctx ) {
 
 	return <<<HTML
 <p class="legal-meta">Effective {$ctx['effective']}</p>
+<p class="legal-meta">{$ctx['company_line']}</p>
 <div class="legal-note">
 <p>This policy explains how {$ctx['store']} handles change-of-mind returns and goods that are defective or not as described. It does not reduce your rights under the CPA (including the six-month implied warranty of quality) or, where it applies, the ECTA cooling-off right for electronic transactions.</p>
 </div>
@@ -230,11 +271,12 @@ function qr_store_legal_html_privacy( $ctx ) {
 
 	return <<<HTML
 <p class="legal-meta">Effective {$ctx['effective']}</p>
+<p class="legal-meta">{$ctx['company_line']}</p>
 <div class="legal-note">
 <p>This Privacy Policy explains how {$ctx['operator']} (trading as {$ctx['store']}) collects, uses, and shares personal information when you use the Store. We process information in line with the Protection of Personal Information Act 4 of 2013 (POPIA).</p>
 </div>
 <h2>1. Who is responsible</h2>
-<p>The responsible party is <strong>{$ctx['operator']}</strong>, trading as <strong>{$ctx['store']}</strong>, operating from {$ctx['region']}.</p>
+<p>The responsible party is <strong>{$ctx['operator']}</strong>, trading as <strong>{$ctx['store']}</strong>, registration number {$ctx['reg_no']}, at {$ctx['address']}.</p>
 <p>Information Officer contact: {$ctx['officer_html']}.</p>
 <h2>2. Personal information we collect</h2>
 <p>Depending on how you use the Store, we may process:</p>
@@ -333,5 +375,62 @@ function qr_store_legal_html_privacy( $ctx ) {
 <p>Privacy questions: {$ctx['officer_html']}.</p>
 <p>Order queries: {$ctx['orders_html']}. Returns queries: {$ctx['returns_html']}.</p>
 {$cross}
+HTML;
+}
+
+/**
+ * Contact page body.
+ *
+ * @param array<string, string> $ctx Context tokens.
+ * @return string
+ */
+function qr_store_page_html_contact( $ctx ) {
+	$biz   = qr_store_business();
+	$extra = '';
+	if ( '' !== $biz['hours'] ) {
+		$extra .= '<p><strong>Business hours:</strong> ' . esc_html( $biz['hours'] ) . '</p>';
+	}
+	if ( '' !== $biz['response'] ) {
+		$extra .= '<p>' . esc_html( $biz['response'] ) . '</p>';
+	}
+
+	return <<<HTML
+<p>Questions about a product, an order or a return? Talk to a person. Message us on WhatsApp for the quickest answer, or email the team that handles your question.</p>
+<h2>WhatsApp and phone</h2>
+<p><strong>{$ctx['whatsapp_html']}</strong> (same number for calls: {$ctx['phone_html']})</p>
+{$extra}
+<h2>Email</h2>
+<ul>
+<li>Orders and delivery: {$ctx['orders_html']}</li>
+<li>Returns and warranty: {$ctx['returns_html']}</li>
+<li>Anything else: {$ctx['store_html']}</li>
+</ul>
+<h2>Where we are</h2>
+<p>{$ctx['address']}</p>
+<p>{$ctx['company_line']}</p>
+<p>Before you contact us, our <a href="{$ctx['returns_url']}">Returns Policy</a> and <a href="{$ctx['terms_url']}">Platform Terms</a> explain delivery, returns and warranty.</p>
+HTML;
+}
+
+/**
+ * About page body.
+ *
+ * @param array<string, string> $ctx Context tokens.
+ * @return string
+ */
+function qr_store_page_html_about( $ctx ) {
+	return <<<HTML
+<p>{$ctx['store']} is an online store based in Pretoria, Gauteng, selling smart tech for South African homes: gadgets, home electronics, 3D printing and accessories.</p>
+<h2>Who we are</h2>
+<p>We are Yehuda Solutions (Pty) Ltd, a registered South African company (registration number {$ctx['reg_no']}), trading as {$ctx['store']}.</p>
+<h2>What you can rely on</h2>
+<ul>
+<li>Products from authorised South African distributors, with local warranty.</li>
+<li>30-day returns on unused items. See the <a href="{$ctx['returns_url']}">Returns Policy</a>.</li>
+<li>Secure payment through Payfast. We never see or store your card details.</li>
+<li>Delivery nationwide, usually 2 to 3 working days after we send your order.</li>
+</ul>
+<h2>Talk to us</h2>
+<p>{$ctx['whatsapp_html']} or email {$ctx['store_html']}. Our address is {$ctx['address']}. See the <a href="{$ctx['contact_url']}">Contact page</a> for everything in one place.</p>
 HTML;
 }

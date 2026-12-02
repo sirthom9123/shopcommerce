@@ -487,7 +487,7 @@ function qr_minimal_store_product_sections() {
 			<?php if ( 0 === (int) $product->get_review_count() ) : ?>
 				<div class="qr-reviews-empty">
 					<div>
-						<p class="qr-reviews-empty__title"><?php esc_html_e( 'No reviews yet', 'qr-minimal-store' ); ?></p>
+						<p class="qr-reviews-empty__title"><?php esc_html_e( 'Be the first to review', 'qr-minimal-store' ); ?></p>
 						<p><?php esc_html_e( 'Bought this from us? Tell other shoppers how it works for you.', 'qr-minimal-store' ); ?></p>
 					</div>
 					<button type="button" class="qr-btn-outline" data-qr-write-review aria-controls="qr-review-form" aria-expanded="false"><?php esc_html_e( 'Write a review', 'qr-minimal-store' ); ?></button>

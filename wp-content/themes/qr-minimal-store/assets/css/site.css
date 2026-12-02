@@ -5456,6 +5456,7 @@ a.qr-section__link {
     gap: 0.75rem;
     margin-right: -1rem;
     padding: 0.25rem 1rem 0.75rem 0.15rem;
+    position: relative;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
   }
@@ -8773,5 +8774,61 @@ a.qr-section__link {
 
   .qr-deal .qr-bundle__add.qr-btn {
     padding-inline: 0.5rem;
+  }
+}
+
+/* Trust signals: footer address, reassurance line, WhatsApp button. */
+.qr-footer__title a {
+  color: inherit;
+}
+
+.qr-footer__title a:hover {
+  color: var(--qr-primary);
+}
+
+.qr-footer__address {
+  margin: 0.5rem 0 0;
+  color: #424245;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.qr-footer__address a {
+  color: #424245;
+  text-decoration: underline;
+}
+
+.qr-reassure {
+  margin: 0.6rem 0 0;
+  color: #636366;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.qr-reassure a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.qr-wa-float {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .qr-wa-float {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #1f7a3a;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
 }
