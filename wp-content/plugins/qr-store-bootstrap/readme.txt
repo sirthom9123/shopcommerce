@@ -1,10 +1,16 @@
 === QR Store Bootstrap ===
-Stable tag: 1.2.4
+Stable tag: 1.3.1
 License: GPL-2.0-or-later
 
 Foundation bootstrap for the store: core pages, WooCommerce options, legal pages, and Google Merchant Center feed fixes.
 
 == Changelog ==
+
+= 1.3.1 =
+* Business hours (8:00 to 17:00, Monday to Friday) and the 13:00 same-day processing cut-off on Contact and Platform Terms. Contact page is now refreshed on each legal version bump (About stays editable). Legal version 1.0.16.
+
+= 1.3.0 =
+* New /contact/ and /about/ pages (created once, then editable in wp-admin). Business details (phone/WhatsApp 064 513 3490, 22 Etienne Street, Equestria, Pretoria 0054, Reg. 2026/092132/07, t/a Y-Store) kept in one place and shown on Terms, Returns and Privacy. Legal pages rebuild (legal version 1.0.15).
 
 = 1.2.4 =
 * Privacy policy: Meta Conversions API and TikTok Events API (server-sent add-to-cart, checkout and purchase events with hashed contact details, marketing consent only). Legal pages rebuild (legal version 1.0.14).

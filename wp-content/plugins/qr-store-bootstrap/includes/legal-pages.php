@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QR_STORE_LEGAL_VERSION', '1.0.14' );
+define( 'QR_STORE_LEGAL_VERSION', '1.0.16' );
 
 require_once __DIR__ . '/legal-content.php';
 
@@ -115,6 +115,21 @@ function qr_store_legal_page_defs() {
 			'alt_slugs'  => array( 'privacy' ),
 			'content_cb' => 'qr_store_legal_html_privacy',
 		),
+		'contact' => array(
+			'title'      => 'Contact',
+			'slug'       => 'contact',
+			'option'     => '',
+			'alt_slugs'  => array( 'contact-us' ),
+			'content_cb' => 'qr_store_page_html_contact',
+		),
+		'about'   => array(
+			'title'      => 'About',
+			'slug'       => 'about',
+			'option'     => '',
+			'alt_slugs'  => array( 'about-us' ),
+			'content_cb' => 'qr_store_page_html_about',
+			'once'       => true,
+		),
 	);
 }
 
@@ -123,7 +138,7 @@ function qr_store_legal_page_defs() {
  * @return int
  */
 function qr_store_legal_locate_page( $def ) {
-	$option_id = (int) get_option( $def['option'] );
+	$option_id = '' !== $def['option'] ? (int) get_option( $def['option'] ) : 0;
 	if ( $option_id && get_post_type( $option_id ) === 'page' ) {
 		return $option_id;
 	}
@@ -194,6 +209,11 @@ function qr_store_legal_apply_options( $ids ) {
  */
 function qr_store_legal_write_page( $page_id, $def, $ctx ) {
 	if ( $page_id < 1 || ! is_callable( $def['content_cb'] ) ) {
+		return;
+	}
+
+	// Contact and About are written once; later edits in wp-admin are kept.
+	if ( ! empty( $def['once'] ) && '' !== trim( (string) get_post_field( 'post_content', $page_id ) ) ) {
 		return;
 	}
 

@@ -59,8 +59,10 @@ if ( is_front_page() ) {
 			</ul>
 		</div>
 		<div>
-			<h2 class="qr-footer__title"><?php esc_html_e( 'Contact', 'qr-minimal-store' ); ?></h2>
+			<?php $qr_biz = qr_minimal_store_business(); ?>
+			<h2 class="qr-footer__title"><a href="<?php echo esc_url( qr_minimal_store_contact_url() ); ?>"><?php esc_html_e( 'Contact', 'qr-minimal-store' ); ?></a></h2>
 			<ul class="qr-footer__links">
+				<li><?php esc_html_e( 'WhatsApp or call:', 'qr-minimal-store' ); ?> <a href="<?php echo esc_url( $qr_biz['whatsapp_url'] ); ?>" rel="noopener"><?php echo esc_html( $qr_biz['phone'] ); ?></a></li>
 				<li><?php esc_html_e( 'Orders:', 'qr-minimal-store' ); ?> <a href="mailto:orders@y-store.co.za">orders@y-store.co.za</a></li>
 				<li><?php esc_html_e( 'Returns:', 'qr-minimal-store' ); ?> <a href="mailto:returns@y-store.co.za">returns@y-store.co.za</a></li>
 				<li><?php esc_html_e( 'Other questions:', 'qr-minimal-store' ); ?> <a href="mailto:store@y-store.co.za">store@y-store.co.za</a></li>
@@ -74,6 +76,7 @@ if ( is_front_page() ) {
 					</li>
 				<?php endforeach; ?>
 			</ul>
+			<p class="qr-footer__address"><?php echo esc_html( $qr_biz['street'] . ', ' . $qr_biz['city'] . ', ' . $qr_biz['postcode'] ); ?><br><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About us', 'qr-minimal-store' ); ?></a></p>
 			<?php
 			if ( function_exists( 'qr_payment_badges_strip' ) ) {
 				qr_payment_badges_strip();
@@ -82,7 +85,7 @@ if ( is_front_page() ) {
 		</div>
 	</div>
 	<div class="container qr-footer__bottom">
-		<p><?php echo esc_html( sprintf( /* translators: %s: year */ __( '© %s Yehuda Solutions (Pty) Ltd', 'qr-minimal-store' ), gmdate( 'Y' ) ) ); ?></p>
+		<p><?php echo esc_html( sprintf( /* translators: 1: year, 2: company, 3: trading name, 4: registration number */ __( '© %1$s %2$s t/a %3$s · Reg. %4$s', 'qr-minimal-store' ), gmdate( 'Y' ), $qr_biz['company'], $qr_biz['trading_as'], $qr_biz['reg_no'] ) ); ?></p>
 		<?php
 		if ( qr_minimal_store_show_rating_badge() ) {
 			qr_minimal_store_google_reviews_badge();

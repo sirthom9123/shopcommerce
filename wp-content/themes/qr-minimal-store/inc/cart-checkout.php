@@ -337,7 +337,8 @@ function qr_minimal_store_checkout_actions_block( $content ) {
 	$tags->set_attribute( 'data-place-order-button-label', __( 'Continue to Payfast', 'qr-minimal-store' ) );
 	$tags->set_attribute( 'data-price-separator', '·' );
 	return $tags->get_updated_html()
-		. '<p class="qr-checkout-redirect-note">' . esc_html__( 'You are sent to Payfast to pay, then back here for your confirmation.', 'qr-minimal-store' ) . '</p>';
+		. '<p class="qr-checkout-redirect-note">' . esc_html__( 'You are sent to Payfast to pay, then back here for your confirmation.', 'qr-minimal-store' ) . '</p>'
+		. qr_minimal_store_reassurance_line();
 }
 
 // Checkout: "No VAT added" and assurances under the order summary.
