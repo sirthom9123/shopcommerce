@@ -70,7 +70,9 @@ if ( $rule ) {
 }
 $faqs[] = array(
 	__( 'Can I pay it off monthly?', 'qr-minimal-store' ),
-	__( 'Yes. Choose Mobicred or an RCS store card at Payfast checkout. Credit is provided by Mobicred or the card issuer and is subject to approval.', 'qr-minimal-store' ),
+	qr_minimal_store_stitch_active()
+		? __( 'Yes. Choose Mobicred or an RCS store card at Payfast checkout, or pay in interest-free instalments with Stitch Pay Later (no interest or fees when you pay on time). Credit is provided by Mobicred, the card issuer or Stitch and is subject to approval or a credit and affordability check.', 'qr-minimal-store' )
+		: __( 'Yes. Choose Mobicred or an RCS store card at Payfast checkout. Credit is provided by Mobicred or the card issuer and is subject to approval.', 'qr-minimal-store' ),
 );
 $faqs[] = array(
 	__( 'Will it work with my PC or console?', 'qr-minimal-store' ),
@@ -139,7 +141,7 @@ $faqs[] = array(
 				<li><b><?php esc_html_e( 'Free delivery', 'qr-minimal-store' ); ?></b><?php esc_html_e( 'On every bundle, nationwide', 'qr-minimal-store' ); ?></li>
 			<?php endif; ?>
 			<li><b><?php esc_html_e( '30-day returns', 'qr-minimal-store' ); ?></b><?php esc_html_e( 'On unused items', 'qr-minimal-store' ); ?></li>
-			<li><b><?php esc_html_e( 'Pay monthly', 'qr-minimal-store' ); ?></b><?php esc_html_e( 'Mobicred or RCS, subject to approval', 'qr-minimal-store' ); ?></li>
+			<li><b><?php esc_html_e( 'Pay monthly', 'qr-minimal-store' ); ?></b><?php echo esc_html( qr_minimal_store_stitch_active() ? __( 'Mobicred, RCS or Stitch Pay Later, subject to approval', 'qr-minimal-store' ) : __( 'Mobicred or RCS, subject to approval', 'qr-minimal-store' ) ); ?></li>
 		</ul>
 	</section>
 
@@ -239,10 +241,17 @@ $faqs[] = array(
 				<p class="qr-eyebrow"><?php esc_html_e( 'Pay your way', 'qr-minimal-store' ); ?></p>
 				<h2 class="qr-h2"><?php esc_html_e( 'Take the full setup home now.', 'qr-minimal-store' ); ?></h2>
 				<p><?php esc_html_e( 'Choose Mobicred or an RCS store card at Payfast checkout, on any order size. Same price as paying cash. Credit is provided by Mobicred or the card issuer and is subject to approval.', 'qr-minimal-store' ); ?></p>
+				<?php echo qr_minimal_store_stitch_payway_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 			</div>
 			<?php $logos = qr_minimal_store_credit_logos(); ?>
-			<?php if ( $logos ) : ?>
+			<?php $qr_stitch_on = qr_minimal_store_stitch_active(); ?>
+			<?php if ( $logos || $qr_stitch_on ) : ?>
 				<div class="qr-payway__logos">
+					<?php
+					if ( $qr_stitch_on ) {
+						echo qr_minimal_store_stitch_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+					}
+					?>
 					<?php foreach ( $logos as $alt => $src ) : ?>
 						<span><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" height="36"></span>
 					<?php endforeach; ?>

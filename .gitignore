@@ -17,6 +17,7 @@
 !/wp-content/plugins/qr-store-bootstrap/
 !/wp-content/plugins/qr-meta-pixel/
 !/wp-content/plugins/qr-checkout-guard/
+!/wp-content/plugins/qr-stitch-tracking/
 
 /wp-config.php
 /wp-config-prod.php

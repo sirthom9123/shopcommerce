@@ -22,6 +22,7 @@ add_action( 'init', function() {
 	}
 } );
 
+require_once get_template_directory() . '/inc/stitch.php';
 require_once get_template_directory() . '/inc/cart-checkout.php';
 require_once get_template_directory() . '/inc/product-page.php';
 require_once get_template_directory() . '/inc/home.php';

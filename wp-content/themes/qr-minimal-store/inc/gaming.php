@@ -488,7 +488,7 @@ function qr_minimal_store_gaming_home_band() {
 				<?php endforeach; ?>
 			</ul>
 			<div class="qr-gband__foot">
-				<span><?php esc_html_e( 'Genuine, SA warranty · 30-day returns · Pay monthly with Mobicred or RCS, subject to approval', 'qr-minimal-store' ); ?></span>
+				<span><?php echo esc_html( qr_minimal_store_stitch_active() ? __( 'Genuine, SA warranty · 30-day returns · Pay monthly with Mobicred, RCS or Stitch Pay Later, subject to approval', 'qr-minimal-store' ) : __( 'Genuine, SA warranty · 30-day returns · Pay monthly with Mobicred or RCS, subject to approval', 'qr-minimal-store' ) ); ?></span>
 				<a href="<?php echo esc_url( $url ); ?>">
 					<?php
 					/* translators: %d: number of bundles */

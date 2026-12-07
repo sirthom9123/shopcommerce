@@ -8832,3 +8832,116 @@ a.qr-section__link {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
 }
+
+/* Payment options (Stitch Express, Stitch Pay Later, Payfast): comfortable padding, gaps between boxes,
+   radio aligned with the title, logo row wraps on narrow screens. Stitch's own class names are hashed,
+   so only stable WooCommerce block classes are targeted. */
+.wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-option .wc-block-components-radio-control__option {
+  padding: 1.15rem 1.25rem 1.15rem 3.5rem;
+}
+
+.wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-option .wc-block-components-radio-control__input {
+  left: 1.25rem;
+  top: 1.1rem;
+  transform: none;
+}
+
+.wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control__label-group {
+  flex-wrap: wrap;
+}
+
+.wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control__label > div {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control__description {
+  margin-top: 0.6rem;
+}
+
+.wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-content {
+  padding: 0 1.25rem 1.15rem 3.5rem;
+}
+
+/* Cart: Stitch Pay Later box (same card style as the Mobicred line). */
+.qr-credit-line.qr-stitch-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qr-stitch-line__text {
+  flex: 1 1 auto;
+}
+
+.qr-stitch-logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 6.5rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  background: #5f19e2;
+}
+
+.qr-stitch-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qr-stitch-line__fine {
+  flex: 1 0 100%;
+  margin: 0;
+  color: #424245;
+  font-size: 0.78rem;
+}
+
+/* "Pay your way" blocks: Stitch Pay Later line with its logo. */
+/* Stitch: the large purple card, above Mobicred and RCS. */
+.qr-payway__logos .qr-stitch-logo {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 88px;
+  padding: 0 3rem;
+  border-radius: 14px;
+  background: #5f19e2;
+}
+
+.qr-payway__logos .qr-stitch-logo svg {
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .qr-payway__logos {
+    flex-wrap: wrap;
+  }
+
+  .qr-payway__logos .qr-stitch-logo {
+    flex: 1 1 100%;
+    height: 76px;
+  }
+}
+
+/* Footer: Stitch Pay Later line under the Payfast / Mobicred / RCS strip. */
+.qr-pay-strip--stitch {
+  margin-top: 0.5rem;
+}
+
+.qr-pay-strip--stitch .qr-stitch-logo {
+  width: 5rem;
+  padding: 0.35rem 0.5rem;
+}

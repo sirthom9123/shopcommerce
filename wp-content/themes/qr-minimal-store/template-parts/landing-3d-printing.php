@@ -133,7 +133,7 @@ foreach ( qr_minimal_store_3d_categories() as $slug => $category ) {
 				}
 				?>
 			</ul>
-			<p class="qr-print__footnote"><?php esc_html_e( '*Mobicred or RCS store card at Payfast checkout, subject to approval. Same price as cash.', 'qr-minimal-store' ); ?></p>
+			<p class="qr-print__footnote"><?php echo esc_html( qr_minimal_store_stitch_active() ? __( '*Mobicred or RCS store card at Payfast checkout, subject to approval. Same price as cash. Or interest-free instalments with Stitch Pay Later: no interest or fees when you pay on time, subject to a credit and affordability check.', 'qr-minimal-store' ) : __( '*Mobicred or RCS store card at Payfast checkout, subject to approval. Same price as cash.', 'qr-minimal-store' ) ); ?></p>
 		</section>
 	<?php endif; ?>
 

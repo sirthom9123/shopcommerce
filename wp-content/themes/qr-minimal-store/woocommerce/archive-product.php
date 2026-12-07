@@ -162,7 +162,7 @@ $facet_json = array(
 			<div class="qr-shop__info">
 				<div class="qr-shop__credit">
 					<strong><?php esc_html_e( 'Pay monthly on any of these', 'qr-minimal-store' ); ?></strong>
-					<?php esc_html_e( 'Mobicred or an RCS store card at checkout, same price as cash. Subject to approval.', 'qr-minimal-store' ); ?>
+					<?php echo esc_html( qr_minimal_store_stitch_active() ? __( 'Mobicred or an RCS store card (same price as cash), or Stitch Pay Later, at checkout. Subject to approval.', 'qr-minimal-store' ) : __( 'Mobicred or an RCS store card at checkout, same price as cash. Subject to approval.', 'qr-minimal-store' ) ); ?>
 				</div>
 				<?php if ( $rule ) : ?>
 					<div class="qr-shop__delivery">

@@ -282,7 +282,8 @@ add_filter( 'render_block_woocommerce/cart-accepted-payment-methods-block', 'qr_
 function qr_minimal_store_cart_assurances_block( $content ) {
 	return $content . qr_minimal_store_assurances_markup(
 		array(
-			__( 'Secure payment processed by Payfast', 'qr-minimal-store' ),
+			/* translators: %s: payment processor(s), e.g. "Payfast" or "Payfast or Stitch" */
+			sprintf( __( 'Secure payment processed by %s', 'qr-minimal-store' ), qr_minimal_store_payment_processor_label() ),
 			__( '30-day returns on unused items', 'qr-minimal-store' ),
 			__( 'Genuine products with local warranty', 'qr-minimal-store' ),
 		)

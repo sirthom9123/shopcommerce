@@ -265,12 +265,16 @@ function qr_minimal_store_buybox_payment_line() {
 			$names[] = $method['name'];
 		}
 	}
+	if ( function_exists( 'qr_minimal_store_stitch_active' ) && qr_minimal_store_stitch_active() ) {
+		$names[] = __( 'Stitch Pay Later', 'qr-minimal-store' );
+	}
 	printf(
 		'<p class="qr-buybox__pay">%s</p>',
 		esc_html(
 			sprintf(
-				/* translators: %s: payment methods, e.g. "Card, Instant EFT, Mobicred, Store cards" */
-				__( 'Secure checkout with Payfast: %s.', 'qr-minimal-store' ),
+				/* translators: 1: payment processor(s), 2: payment methods, e.g. "Card, Instant EFT, Mobicred, Store cards" */
+				__( 'Secure checkout with %1$s: %2$s.', 'qr-minimal-store' ),
+				qr_minimal_store_payment_processor_label(),
 				implode( ', ', $names )
 			)
 		)
@@ -281,7 +285,7 @@ function qr_minimal_store_buybox_assurances() {
 	$items = array(
 		array( __( 'Local warranty', 'qr-minimal-store' ), __( 'Authorised SA distributor', 'qr-minimal-store' ) ),
 		array( __( '30-day returns', 'qr-minimal-store' ), __( 'Unused, original packaging', 'qr-minimal-store' ) ),
-		array( __( 'Secure payment', 'qr-minimal-store' ), __( 'Processed by Payfast', 'qr-minimal-store' ) ),
+		array( __( 'Secure payment', 'qr-minimal-store' ), sprintf( __( 'Processed by %s', 'qr-minimal-store' ), qr_minimal_store_payment_processor_label() ) ),
 	);
 	echo '<ul class="qr-buybox__assurances">';
 	foreach ( $items as $item ) {
