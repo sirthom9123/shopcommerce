@@ -55,8 +55,8 @@ SVG;
 }
 
 // Cart: Stitch Pay Later box (no amounts or instalment counts: Stitch's own plugin text varies, and the cart total changes in the browser).
-// Placed after the Mobicred line and logo strip (qr-payment-badges, priority 10).
-add_filter( 'render_block_woocommerce/cart-accepted-payment-methods-block', 'qr_minimal_store_cart_stitch_box', 15 );
+// Placed before the Mobicred line and Payfast/Mobicred logo strip (qr-payment-badges appends those at priority 10).
+add_filter( 'render_block_woocommerce/cart-accepted-payment-methods-block', 'qr_minimal_store_cart_stitch_box', 9 );
 function qr_minimal_store_cart_stitch_box( $content ) {
 	if ( ! qr_minimal_store_stitch_active() ) {
 		return $content;
