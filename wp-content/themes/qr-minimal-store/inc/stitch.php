@@ -54,6 +54,41 @@ SVG;
 	return '<span class="qr-stitch-logo">' . $svg . '</span>'; // Static markup, nothing user-supplied.
 }
 
+/**
+ * Short paragraph for the "Pay your way" blocks (home, gaming landing). Empty when Stitch is off.
+ * Stitch's own qualifiers are kept; no instalment count or amount.
+ */
+function qr_minimal_store_stitch_payway_markup() {
+	if ( ! qr_minimal_store_stitch_active() ) {
+		return '';
+	}
+	return sprintf(
+		'<p class="qr-payway__stitch">%1$s %2$s %3$s</p>',
+		esc_html__( 'Or split your purchase into interest-free instalments with Stitch Pay Later.', 'qr-minimal-store' ),
+		esc_html__( 'No interest or fees when you pay on time. Subject to a credit and affordability check.', 'qr-minimal-store' ),
+		qr_minimal_store_stitch_logo() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+	);
+}
+
+/**
+ * Footer payment strip: the qr-payment-badges strip (Payfast, Mobicred, RCS; plugin untouched)
+ * plus a Stitch Pay Later line when Stitch is enabled.
+ */
+function qr_minimal_store_footer_payment_strip() {
+	if ( function_exists( 'qr_payment_badges_strip' ) ) {
+		qr_payment_badges_strip();
+	}
+	if ( ! qr_minimal_store_stitch_active() ) {
+		return;
+	}
+	printf(
+		'<p class="qr-pay-strip qr-pay-strip--stitch"><span class="qr-pay-strip__label">%1$s</span>%2$s<small class="qr-pay-strip__note">%3$s</small></p>',
+		esc_html__( 'Pay later with', 'qr-minimal-store' ),
+		qr_minimal_store_stitch_logo(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+		esc_html__( 'No interest or fees when you pay on time. Subject to a credit and affordability check.', 'qr-minimal-store' )
+	);
+}
+
 // Cart: Stitch Pay Later box (no amounts or instalment counts: Stitch's own plugin text varies, and the cart total changes in the browser).
 // Placed before the Mobicred line and Payfast/Mobicred logo strip (qr-payment-badges appends those at priority 10).
 add_filter( 'render_block_woocommerce/cart-accepted-payment-methods-block', 'qr_minimal_store_cart_stitch_box', 9 );

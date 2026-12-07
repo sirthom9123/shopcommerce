@@ -13,11 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endforeach; ?>
 			<li><button type="button" class="qr-consent-open" id="qr-consent-settings"><?php esc_html_e( 'Cookie & privacy settings', 'qr-minimal-store' ); ?></button></li>
 		</ul>
-		<?php
-		if ( function_exists( 'qr_payment_badges_strip' ) ) {
-			qr_payment_badges_strip();
-		}
-		?>
+		<?php qr_minimal_store_footer_payment_strip(); ?>
 	</div>
 </footer>
 <?php else : ?>
@@ -77,11 +73,7 @@ if ( is_front_page() ) {
 				<?php endforeach; ?>
 			</ul>
 			<p class="qr-footer__address"><?php echo esc_html( $qr_biz['street'] . ', ' . $qr_biz['city'] . ', ' . $qr_biz['postcode'] ); ?><br><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About us', 'qr-minimal-store' ); ?></a></p>
-			<?php
-			if ( function_exists( 'qr_payment_badges_strip' ) ) {
-				qr_payment_badges_strip();
-			}
-			?>
+			<?php qr_minimal_store_footer_payment_strip(); ?>
 		</div>
 	</div>
 	<div class="container qr-footer__bottom">

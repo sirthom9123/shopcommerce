@@ -260,7 +260,7 @@ function qr_minimal_store_offer_lines() {
 	);
 	$lines[] = array(
 		'strong' => __( 'Pay in instalments', 'qr-minimal-store' ),
-		'rest'   => __( ' with Mobicred or RCS, subject to approval', 'qr-minimal-store' ),
+		'rest'   => qr_minimal_store_stitch_active() ? __( ' with Mobicred, RCS or Stitch Pay Later, subject to approval', 'qr-minimal-store' ) : __( ' with Mobicred or RCS, subject to approval', 'qr-minimal-store' ),
 		'short'  => false,
 	);
 	return apply_filters( 'qr_minimal_store_offer_lines', $lines );

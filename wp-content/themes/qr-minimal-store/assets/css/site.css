@@ -8906,3 +8906,25 @@ a.qr-section__link {
   color: #424245;
   font-size: 0.78rem;
 }
+
+/* "Pay your way" blocks: Stitch Pay Later line with its logo. */
+.qr-payway__stitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+.qr-payway__stitch .qr-stitch-logo {
+  width: 5.5rem;
+}
+
+/* Footer: Stitch Pay Later line under the Payfast / Mobicred / RCS strip. */
+.qr-pay-strip--stitch {
+  margin-top: 0.5rem;
+}
+
+.qr-pay-strip--stitch .qr-stitch-logo {
+  width: 5rem;
+  padding: 0.35rem 0.5rem;
+}

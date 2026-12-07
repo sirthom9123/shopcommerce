@@ -24,7 +24,7 @@ $rule        = function_exists( 'qr_minimal_store_free_delivery_rule' ) ? qr_min
 		<div class="qr-hero__copy">
 			<p class="qr-eyebrow"><?php esc_html_e( 'Genuine · Local warranty · Delivered nationwide', 'qr-minimal-store' ); ?></p>
 			<h1><?php esc_html_e( 'Smart tech for your home, without the guesswork.', 'qr-minimal-store' ); ?></h1>
-			<p class="qr-hero__lead"><?php esc_html_e( 'Xiaomi, Dell, Anycubic and more from authorised South African distributors. Pay in full, or in monthly instalments with Mobicred or an RCS store card (subject to approval).', 'qr-minimal-store' ); ?></p>
+			<p class="qr-hero__lead"><?php echo esc_html( qr_minimal_store_stitch_active() ? __( 'Xiaomi, Dell, Anycubic and more from authorised South African distributors. Pay in full, in monthly instalments with Mobicred or an RCS store card, or in instalments with Stitch Pay Later (credit subject to approval).', 'qr-minimal-store' ) : __( 'Xiaomi, Dell, Anycubic and more from authorised South African distributors. Pay in full, or in monthly instalments with Mobicred or an RCS store card (subject to approval).', 'qr-minimal-store' ) ); ?></p>
 			<div class="qr-actions">
 				<a class="qr-btn" href="#popular"><?php esc_html_e( 'Shop popular picks', 'qr-minimal-store' ); ?></a>
 				<?php if ( $printing ) : ?>
@@ -78,7 +78,7 @@ $rule        = function_exists( 'qr_minimal_store_free_delivery_rule' ) ? qr_min
 			);
 		}
 		$proof[] = array( __( '30-day returns', 'qr-minimal-store' ), __( 'On unused items, in original packaging', 'qr-minimal-store' ) );
-		$proof[] = array( __( 'Secure checkout', 'qr-minimal-store' ), __( 'Payfast: card, EFT, Mobicred and store cards', 'qr-minimal-store' ) );
+		$proof[] = array( __( 'Secure checkout', 'qr-minimal-store' ), qr_minimal_store_stitch_active() ? __( 'Payfast or Stitch: card, EFT, Mobicred, store cards and Pay Later', 'qr-minimal-store' ) : __( 'Payfast: card, EFT, Mobicred and store cards', 'qr-minimal-store' ) );
 		foreach ( $proof as $item ) :
 			?>
 			<li>
@@ -151,6 +151,7 @@ if ( $popular ) :
 			<p class="qr-eyebrow"><?php esc_html_e( 'Pay your way', 'qr-minimal-store' ); ?></p>
 			<h2 class="qr-h2"><?php esc_html_e( 'Take it home now. Pay it off monthly.', 'qr-minimal-store' ); ?></h2>
 			<p><?php esc_html_e( 'Choose Mobicred or an RCS store card at Payfast checkout, on any order size. Same price as paying cash. Credit is provided by Mobicred or the card issuer and is subject to approval.', 'qr-minimal-store' ); ?></p>
+			<?php echo qr_minimal_store_stitch_payway_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 		</div>
 		<?php $logos = qr_minimal_store_credit_logos(); ?>
 		<?php if ( $logos ) : ?>
