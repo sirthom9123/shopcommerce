@@ -545,6 +545,11 @@ function qr_minimal_store_legal_pages() {
 			'option' => 'wp_page_for_privacy_policy',
 			'slug'   => 'privacy-policy',
 		),
+		'faq'     => array(
+			'title'  => __( 'FAQ', 'qr-minimal-store' ),
+			'option' => '',
+			'slug'   => 'faq',
+		),
 	);
 
 	$pages = array();
@@ -559,6 +564,10 @@ function qr_minimal_store_legal_pages() {
 				$id  = (int) $page->ID;
 				$url = get_permalink( $page );
 			}
+		}
+		// The FAQ page is created by qr-store-bootstrap; never link to it before it exists.
+		if ( 'faq' === $key && ! $id ) {
+			continue;
 		}
 		if ( ! $url ) {
 			$url = home_url( '/' . $item['slug'] . '/' );

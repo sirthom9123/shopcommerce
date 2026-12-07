@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QR_STORE_LEGAL_VERSION', '1.0.16' );
+define( 'QR_STORE_LEGAL_VERSION', '1.0.17' );
 
 require_once __DIR__ . '/legal-content.php';
 
@@ -35,6 +35,7 @@ function qr_store_ensure_legal_pages() {
 	}
 
 	qr_store_legal_enable_checkout_terms_checkbox();
+	qr_store_legal_patch_about( $ids['about'] ?? 0 );
 
 	update_option( 'qr_store_legal_version', QR_STORE_LEGAL_VERSION );
 	update_option( 'qr_store_legal_flush', 1 );
@@ -121,6 +122,13 @@ function qr_store_legal_page_defs() {
 			'option'     => '',
 			'alt_slugs'  => array( 'contact-us' ),
 			'content_cb' => 'qr_store_page_html_contact',
+		),
+		'faq'     => array(
+			'title'      => 'FAQ',
+			'slug'       => 'faq',
+			'option'     => '',
+			'alt_slugs'  => array( 'faqs', 'frequently-asked-questions' ),
+			'content_cb' => 'qr_store_page_html_faq',
 		),
 		'about'   => array(
 			'title'      => 'About',
@@ -242,6 +250,37 @@ function qr_store_legal_write_page( $page_id, $def, $ctx ) {
 	}
 
 	update_post_meta( $page_id, '_qr_legal_key', sanitize_key( $def['slug'] ) );
+}
+
+/**
+ * The About page is written once and then edited in wp-admin, so a version bump never rewrites it.
+ * This swaps only the payment sentence, and only if it is still the original text.
+ *
+ * @param int $page_id About page ID.
+ */
+function qr_store_legal_patch_about( $page_id ) {
+	$page_id = (int) $page_id;
+	if ( $page_id < 1 ) {
+		return;
+	}
+	$old     = 'Secure payment through Payfast. We never see or store your card details.';
+	$new     = 'Secure payment through Payfast or Stitch. We never see or store your card details.';
+	$content = (string) get_post_field( 'post_content', $page_id );
+	if ( false === strpos( $content, $old ) ) {
+		return;
+	}
+	if ( function_exists( 'kses_remove_filters' ) ) {
+		kses_remove_filters();
+	}
+	wp_update_post(
+		array(
+			'ID'           => $page_id,
+			'post_content' => str_replace( $old, $new, $content ),
+		)
+	);
+	if ( function_exists( 'kses_init_filters' ) ) {
+		kses_init_filters();
+	}
 }
 
 /**

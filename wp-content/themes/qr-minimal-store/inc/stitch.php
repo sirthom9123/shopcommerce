@@ -66,7 +66,7 @@ function qr_minimal_store_stitch_payway_markup() {
 	return sprintf(
 		'<p class="qr-payway__stitch">%1$s %2$s</p>',
 		esc_html__( 'Or split your purchase into interest-free instalments with Stitch Pay Later.', 'qr-minimal-store' ),
-		esc_html__( 'No interest or fees when you pay on time. Subject to a credit and affordability check.', 'qr-minimal-store' )
+		esc_html__( 'No interest or fees when you pay on time. Subject to Stitch’s approval and affordability check.', 'qr-minimal-store' )
 	);
 }
 
@@ -85,7 +85,7 @@ function qr_minimal_store_footer_payment_strip() {
 		'<p class="qr-pay-strip qr-pay-strip--stitch"><span class="qr-pay-strip__label">%1$s</span>%2$s<small class="qr-pay-strip__note">%3$s</small></p>',
 		esc_html__( 'Pay later with', 'qr-minimal-store' ),
 		qr_minimal_store_stitch_logo(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
-		esc_html__( 'No interest or fees when you pay on time. Subject to a credit and affordability check.', 'qr-minimal-store' )
+		esc_html__( 'No interest or fees when you pay on time. Subject to Stitch’s approval and affordability check.', 'qr-minimal-store' )
 	);
 }
 
@@ -100,7 +100,7 @@ function qr_minimal_store_cart_stitch_box( $content ) {
 		'<div class="qr-credit-line qr-credit-line--cart qr-stitch-line"><span class="qr-stitch-line__text">%1$s</span>%2$s<p class="qr-stitch-line__fine">%3$s <a href="%4$s" target="_blank" rel="noopener noreferrer">%5$s<span class="screen-reader-text"> %6$s</span></a></p></div>',
 		esc_html__( 'Or pay in interest-free instalments with Stitch Pay Later.', 'qr-minimal-store' ),
 		qr_minimal_store_stitch_logo(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
-		esc_html__( 'No interest or fees when you pay on time. Subject to a credit and affordability check.', 'qr-minimal-store' ),
+		esc_html__( 'No interest or fees when you pay on time. Subject to Stitch’s approval and affordability check.', 'qr-minimal-store' ),
 		esc_url( 'https://stitch.me/pay-later' ),
 		esc_html__( 'More about Stitch Pay Later', 'qr-minimal-store' ),
 		esc_html__( '(opens in a new tab)', 'qr-minimal-store' )

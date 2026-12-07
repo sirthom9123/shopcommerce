@@ -1,10 +1,13 @@
 === QR Store Bootstrap ===
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPL-2.0-or-later
 
 Foundation bootstrap for the store: core pages, WooCommerce options, legal pages, and Google Merchant Center feed fixes.
 
 == Changelog ==
+
+= 1.3.2 =
+* Stitch Pay Later in the Platform Terms (payment clause, liability), Returns Policy, Privacy Policy and About (wording from Stitch's merchant terms). New /faq/ page. The existing About page gets only its payment sentence swapped, nothing else is rewritten. Terms, Returns, Privacy and Contact are rewritten from code on this version bump (legal version 1.0.17).
 
 = 1.3.1 =
 * Business hours (8:00 to 17:00, Monday to Friday) and the 13:00 same-day processing cut-off on Contact and Platform Terms. Contact page is now refreshed on each legal version bump (About stays editable). Legal version 1.0.16.

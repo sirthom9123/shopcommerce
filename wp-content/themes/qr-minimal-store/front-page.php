@@ -24,7 +24,7 @@ $rule        = function_exists( 'qr_minimal_store_free_delivery_rule' ) ? qr_min
 		<div class="qr-hero__copy">
 			<p class="qr-eyebrow"><?php esc_html_e( 'Genuine · Local warranty · Delivered nationwide', 'qr-minimal-store' ); ?></p>
 			<h1><?php esc_html_e( 'Smart tech for your home, without the guesswork.', 'qr-minimal-store' ); ?></h1>
-			<p class="qr-hero__lead"><?php echo esc_html( qr_minimal_store_stitch_active() ? __( 'Xiaomi, Dell, Anycubic and more from authorised South African distributors. Pay in full, in monthly instalments with Mobicred or an RCS store card, or in instalments with Stitch Pay Later (credit subject to approval).', 'qr-minimal-store' ) : __( 'Xiaomi, Dell, Anycubic and more from authorised South African distributors. Pay in full, or in monthly instalments with Mobicred or an RCS store card (subject to approval).', 'qr-minimal-store' ) ); ?></p>
+			<p class="qr-hero__lead"><?php echo esc_html( qr_minimal_store_stitch_active() ? __( 'Xiaomi, Dell, Anycubic and more from authorised South African distributors. Pay in full, in monthly instalments with Mobicred or an RCS store card, or in instalments with Stitch Pay Later (subject to approval).', 'qr-minimal-store' ) : __( 'Xiaomi, Dell, Anycubic and more from authorised South African distributors. Pay in full, or in monthly instalments with Mobicred or an RCS store card (subject to approval).', 'qr-minimal-store' ) ); ?></p>
 			<div class="qr-actions">
 				<a class="qr-btn" href="#popular"><?php esc_html_e( 'Shop popular picks', 'qr-minimal-store' ); ?></a>
 				<?php if ( $printing ) : ?>

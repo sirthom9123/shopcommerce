@@ -160,6 +160,7 @@ function qr_store_legal_html_terms( $ctx ) {
 <h2>7. Payment</h2>
 <p>You pay through the methods shown at checkout. Card and Instant EFT payments are processed by PayFast, a South African payment service provider. We do not store your full card number on our servers. Until payment clears, we may withhold dispatch.</p>
 <p>Through PayFast you may also be able to pay with Mobicred or a store card (RCS). These are credit products offered by Mobicred and RCS, not by {$ctx['operator']}; we are not a credit provider. Credit is subject to the provider's own approval, terms, and fees, and any credit agreement is between you and that provider. Our prices are the same whichever payment method you use.</p>
+<p>You may also be able to pay with Stitch Pay Later, which lets you pay for your order in 2 to 6 monthly instalments. Stitch Pay Later is provided by Stitch, a separate company. Stitch decides whether you are eligible and may refuse a payment plan after its own verification and affordability checks. It is interest-free when you pay your instalments on time. Your instalment plan is between you and Stitch and is governed by Stitch’s customer terms at <a href="https://app.stitch.money/terms-and-conditions" target="_blank" rel="noopener noreferrer">https://app.stitch.money/terms-and-conditions</a>. We dispatch your order once Stitch confirms the payment. Returns and refunds are handled under our <a href="{$ctx['returns_url']}">Returns Policy</a>; for orders paid with Stitch Pay Later we send the refund through Stitch and your instalment plan is adjusted by Stitch.</p>
 <h2 id="delivery">8. Delivery</h2>
 <p>We deliver within South Africa. For every order, delivery is <strong>R50</strong> when the cart subtotal shown at checkout is under R2&nbsp;500, and <strong>free</strong> when that subtotal is R2&nbsp;500 or more. Orders paid before 13:00 on a working day are processed the same day and sent out the following day. Typical delivery is <strong>2–3 working days</strong> after dispatch, depending on your area and the courier.</p>
 <p>Working days exclude weekends and South African public holidays. Times are estimates, not guarantees. Events outside our reasonable control — including courier disruption, severe weather, or load-shedding affecting depots — can delay delivery.</p>
@@ -180,7 +181,7 @@ function qr_store_legal_html_terms( $ctx ) {
 <p>The Store’s branding, layout, catalogue copy, and photographs are owned by us or our licensors. You may not copy them for commercial use without permission. Manufacturer names and product marks belong to their owners.</p>
 <h2>13. Liability</h2>
 <p>We supply consumer goods and must meet the quality standards in the CPA. Nothing in these terms excludes or limits liability where South African law does not allow it — including for gross negligence, fraud, or a CPA quality failure we are required to remedy.</p>
-<p>Subject to that: we are not liable for loss of profit, loss of data, or other indirect loss; and we are not responsible for delays or failures of PayFast, couriers, or networks that we do not control. Where we are liable for a product and the law allows a limit, that liability is limited to the amount you paid for the affected product.</p>
+<p>Subject to that: we are not liable for loss of profit, loss of data, or other indirect loss; and we are not responsible for delays or failures of PayFast, Stitch, couriers, or networks that we do not control. Where we are liable for a product and the law allows a limit, that liability is limited to the amount you paid for the affected product.</p>
 <h2>14. Events beyond our control</h2>
 <p>We are not in breach of these terms for delay or failure caused by events beyond our reasonable control, provided we take reasonable steps to limit the impact and keep you informed where practical.</p>
 <h2>15. Privacy</h2>
@@ -223,7 +224,8 @@ function qr_store_legal_html_returns( $ctx ) {
 <li>factory seals are intact where the product was sold sealed;</li>
 <li>you have proof of purchase from {$ctx['store']} (order number or invoice).</li>
 </ul>
-<p>We inspect returns when they arrive. Once accepted, we refund the product price to the original payment method. Inspection and refund typically complete within 5–10 working days after we receive the parcel, plus any time PayFast needs to reverse a card or Instant EFT payment.</p>
+<p>We inspect returns when they arrive. Once accepted, we refund the product price to the original payment method. Inspection and refund typically complete within 5–10 working days after we receive the parcel, plus any time PayFast needs to reverse a card or Instant EFT payment, or Stitch needs to process a refund on a Stitch Pay Later order.</p>
+<p>If you paid with Stitch Pay Later, we refund through Stitch, who then adjusts your instalment plan; the timing of that adjustment is set by Stitch.</p>
 <h3>Return shipping on change of mind</h3>
 <p>Unless we agree otherwise, you cover the cost of sending the goods back. The original delivery fee is not refunded on a change-of-mind return, except where the whole order is cancelled before dispatch.</p>
 <h3>What we cannot take back as a change of mind</h3>
@@ -295,7 +297,7 @@ function qr_store_legal_html_privacy( $ctx ) {
 <ul>
 <li>Directly from you — account, checkout, newsletter, reviews, support.</li>
 <li>Automatically — cookies and server logs when you browse, add to cart, or check out.</li>
-<li>From service providers — payment confirmation from PayFast; delivery scans from couriers.</li>
+<li>From service providers — payment confirmation from PayFast and Stitch; delivery scans from couriers.</li>
 </ul>
 <h2>4. Why we use it (and on what basis)</h2>
 <table class="legal-table">
@@ -319,6 +321,7 @@ function qr_store_legal_html_privacy( $ctx ) {
 <p>We share information only as needed to run the Store:</p>
 <ul>
 <li><strong>PayFast</strong> — to process card and Instant EFT payments. PayFast is the payment operator and has its own privacy notice.</li>
+<li><strong>Stitch</strong> (Stitch Pay Later and Stitch Express) — to process payments and, for Stitch Pay Later, to verify you and assess your eligibility. Stitch handles the information it collects for that purpose under its own <a href="https://stitch.money/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a>.</li>
 <li><strong>Courier partners</strong> — name, phone, and delivery address so they can deliver your order.</li>
 <li><strong>Email delivery provider</strong> — to send account, order, newsletter, and support mail.</li>
 <li><strong>Hosting and security providers</strong> — to host the website and protect it.</li>
@@ -327,7 +330,7 @@ function qr_store_legal_html_privacy( $ctx ) {
 <li><strong>Google</strong> — Google Ads measurement via Google for WooCommerce. Before you accept marketing, Google receives only cookieless signals (see section 6); after you accept, it can also use advertising cookies. Google processes this information under its own terms and may process it outside South Africa.</li>
 <li><strong>Professional advisers or authorities</strong> — where the law requires it, or to protect our legal rights.</li>
 </ul>
-<p>These parties act as operators (processors) or, in PayFast’s case for payment data, as a responsible party for the information they collect to complete the payment. We require operators to use the information only for the agreed purpose.</p>
+<p>These parties act as operators (processors) or, in the case of PayFast and Stitch for payment data, as a responsible party for the information they collect to complete the payment. We require operators to use the information only for the agreed purpose.</p>
 <h2 id="cookies">6. Cookies and similar technologies</h2>
 <p>Some cookies are required for the Store to work. These are not optional:</p>
 <ul>
@@ -351,7 +354,7 @@ function qr_store_legal_html_privacy( $ctx ) {
 <li><strong>Support mail:</strong> for as long as needed to resolve the query and keep a record of what was agreed.</li>
 </ul>
 <h2>9. Security</h2>
-<p>We use HTTPS, hashed passwords, role-limited staff access, and a PCI-oriented payment flow through PayFast so that card details are not stored on our servers. No online store can guarantee absolute security; please use a strong unique password.</p>
+<p>We use HTTPS, hashed passwords, role-limited staff access, and a PCI-oriented payment flow through PayFast and Stitch so that card details are not stored on our servers. No online store can guarantee absolute security; please use a strong unique password.</p>
 <h2>10. Cross-border processing</h2>
 <p>Some operators (for example email or hosting) may process information outside South Africa. Where that happens we take reasonable steps so the information remains protected, as POPIA requires.</p>
 <h2>11. Children</h2>
@@ -427,10 +430,37 @@ function qr_store_page_html_about( $ctx ) {
 <ul>
 <li>Products from authorised South African distributors, with local warranty.</li>
 <li>30-day returns on unused items. See the <a href="{$ctx['returns_url']}">Returns Policy</a>.</li>
-<li>Secure payment through Payfast. We never see or store your card details.</li>
+<li>Secure payment through Payfast or Stitch. We never see or store your card details.</li>
 <li>Delivery nationwide, usually 2 to 3 working days after we send your order.</li>
 </ul>
 <h2>Talk to us</h2>
 <p>{$ctx['whatsapp_html']} or email {$ctx['store_html']}. Our address is {$ctx['address']}. See the <a href="{$ctx['contact_url']}">Contact page</a> for everything in one place.</p>
+HTML;
+}
+
+/**
+ * FAQ page body (payment questions; wording follows Stitch's merchant terms: Pay Later is
+ * "instalments", interest-free when paid on time, never "loan" or "credit" from Stitch).
+ *
+ * @param array<string, string> $ctx Context tokens.
+ * @return string
+ */
+function qr_store_page_html_faq( $ctx ) {
+	return <<<HTML
+<h2>Can I pay it off monthly?</h2>
+<p>Yes. At checkout you can choose Mobicred or an RCS store card through PayFast, or Stitch Pay Later. Mobicred and RCS credit is provided by Mobicred or the card issuer and is subject to their approval. Stitch Pay Later is provided by Stitch and is subject to its own checks (see below).</p>
+<h2>What is Stitch Pay Later?</h2>
+<p>You pay for your order in 2 to 6 monthly instalments at checkout. It is interest-free when you pay on time.</p>
+<h2>Who approves me?</h2>
+<p>Stitch, after its own verification and affordability check. The number of instalments you are offered depends on that check. Approval is not guaranteed.</p>
+<h2>Does it cost extra?</h2>
+<p>There are no sign-up fees and no interest when you pay your instalments on time. Late or missed payments are dealt with under Stitch’s terms: <a href="https://app.stitch.money/terms-and-conditions" target="_blank" rel="noopener noreferrer">https://app.stitch.money/terms-and-conditions</a></p>
+<h2>What happens if I return something?</h2>
+<p>Our 30-day returns still apply (see the <a href="{$ctx['returns_url']}">Returns Policy</a>). We refund through Stitch and Stitch adjusts your plan.</p>
+<h2>Is it safe?</h2>
+<p>Payment happens on Stitch’s own secure page; we never see your card or bank details.</p>
+<h2>Which items qualify?</h2>
+<p>Items above the minimum amount shown on the product page (currently R100).</p>
+<p>More questions? See the <a href="{$ctx['contact_url']}">Contact page</a>, or read our <a href="{$ctx['terms_url']}">Platform Terms</a>.</p>
 HTML;
 }
