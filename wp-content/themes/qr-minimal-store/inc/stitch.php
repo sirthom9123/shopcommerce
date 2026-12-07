@@ -56,6 +56,7 @@ SVG;
 
 /**
  * Short paragraph for the "Pay your way" blocks (home, gaming landing). Empty when Stitch is off.
+ * The Stitch logo itself goes in the logo column of those blocks, above Mobicred and RCS.
  * Stitch's own qualifiers are kept; no instalment count or amount.
  */
 function qr_minimal_store_stitch_payway_markup() {
@@ -63,10 +64,9 @@ function qr_minimal_store_stitch_payway_markup() {
 		return '';
 	}
 	return sprintf(
-		'<p class="qr-payway__stitch">%1$s %2$s %3$s</p>',
+		'<p class="qr-payway__stitch">%1$s %2$s</p>',
 		esc_html__( 'Or split your purchase into interest-free instalments with Stitch Pay Later.', 'qr-minimal-store' ),
-		esc_html__( 'No interest or fees when you pay on time. Subject to a credit and affordability check.', 'qr-minimal-store' ),
-		qr_minimal_store_stitch_logo() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+		esc_html__( 'No interest or fees when you pay on time. Subject to a credit and affordability check.', 'qr-minimal-store' )
 	);
 }
 

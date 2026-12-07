@@ -244,8 +244,14 @@ $faqs[] = array(
 				<?php echo qr_minimal_store_stitch_payway_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 			</div>
 			<?php $logos = qr_minimal_store_credit_logos(); ?>
-			<?php if ( $logos ) : ?>
+			<?php $qr_stitch_on = qr_minimal_store_stitch_active(); ?>
+			<?php if ( $logos || $qr_stitch_on ) : ?>
 				<div class="qr-payway__logos">
+					<?php
+					if ( $qr_stitch_on ) {
+						echo qr_minimal_store_stitch_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+					}
+					?>
 					<?php foreach ( $logos as $alt => $src ) : ?>
 						<span><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" height="36"></span>
 					<?php endforeach; ?>

@@ -8908,15 +8908,32 @@ a.qr-section__link {
 }
 
 /* "Pay your way" blocks: Stitch Pay Later line with its logo. */
-.qr-payway__stitch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.75rem;
-  align-items: center;
+/* Stitch: the large purple card, above Mobicred and RCS. */
+.qr-payway__logos .qr-stitch-logo {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 88px;
+  padding: 0 3rem;
+  border-radius: 14px;
+  background: #5f19e2;
 }
 
-.qr-payway__stitch .qr-stitch-logo {
-  width: 5.5rem;
+.qr-payway__logos .qr-stitch-logo svg {
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .qr-payway__logos {
+    flex-wrap: wrap;
+  }
+
+  .qr-payway__logos .qr-stitch-logo {
+    flex: 1 1 100%;
+    height: 76px;
+  }
 }
 
 /* Footer: Stitch Pay Later line under the Payfast / Mobicred / RCS strip. */
