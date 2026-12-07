@@ -71,7 +71,7 @@ if ( $rule ) {
 $faqs[] = array(
 	__( 'Can I pay it off monthly?', 'qr-minimal-store' ),
 	qr_minimal_store_stitch_active()
-		? __( 'Yes. Choose Mobicred or an RCS store card at Payfast checkout, or pay in interest-free instalments with Stitch Pay Later (no interest or fees when you pay on time). Credit is provided by Mobicred, the card issuer or Stitch and is subject to approval or a credit and affordability check.', 'qr-minimal-store' )
+		? __( 'Yes. Choose Mobicred or an RCS store card at Payfast checkout, or pay in interest-free instalments with Stitch Pay Later (no interest or fees when you pay on time). Mobicred and RCS credit is provided by Mobicred or the card issuer and is subject to their approval. Stitch Pay Later is provided by Stitch and is subject to its own approval and affordability check.', 'qr-minimal-store' )
 		: __( 'Yes. Choose Mobicred or an RCS store card at Payfast checkout. Credit is provided by Mobicred or the card issuer and is subject to approval.', 'qr-minimal-store' ),
 );
 $faqs[] = array(

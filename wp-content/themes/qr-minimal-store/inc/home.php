@@ -845,6 +845,12 @@ function qr_minimal_store_help_links() {
 		'label' => __( 'Privacy', 'qr-minimal-store' ),
 		'url'   => $legal['privacy']['url'],
 	);
+	if ( isset( $legal['faq'] ) ) {
+		$links[] = array(
+			'label' => __( 'FAQ', 'qr-minimal-store' ),
+			'url'   => $legal['faq']['url'],
+		);
+	}
 	return $links;
 }
 
