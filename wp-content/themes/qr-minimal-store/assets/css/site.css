@@ -8873,7 +8873,8 @@ a.qr-section__link {
 /* Cart: Stitch Pay Later box (same card style as the Mobicred line). */
 .qr-credit-line.qr-stitch-line {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
   align-items: center;
   justify-content: space-between;
 }
@@ -8897,4 +8898,11 @@ a.qr-section__link {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.qr-stitch-line__fine {
+  flex: 1 0 100%;
+  margin: 0;
+  color: #424245;
+  font-size: 0.78rem;
 }
