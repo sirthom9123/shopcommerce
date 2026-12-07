@@ -8869,3 +8869,32 @@ a.qr-section__link {
 .wc-block-checkout .wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-content {
   padding: 0 1.25rem 1.15rem 3.5rem;
 }
+
+/* Cart: Stitch Pay Later box (same card style as the Mobicred line). */
+.qr-credit-line.qr-stitch-line {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qr-stitch-line__text {
+  flex: 1 1 auto;
+}
+
+.qr-stitch-logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 6.5rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  background: #5f19e2;
+}
+
+.qr-stitch-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -46,7 +46,8 @@ function qr_minimal_store_reassurance_line() {
 	$biz = qr_minimal_store_business();
 	return sprintf(
 		'<p class="qr-reassure">%1$s &middot; %2$s &middot; %3$s <a href="%4$s" rel="noopener">%5$s</a></p>',
-		esc_html__( 'Secure payment via Payfast', 'qr-minimal-store' ),
+		/* translators: %s: payment processor(s) */
+		esc_html( sprintf( __( 'Secure payment via %s', 'qr-minimal-store' ), qr_minimal_store_payment_processor_label() ) ),
 		esc_html__( '30-day returns', 'qr-minimal-store' ),
 		esc_html__( 'Questions?', 'qr-minimal-store' ),
 		esc_url( $biz['whatsapp_url'] ),
