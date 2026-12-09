@@ -95,7 +95,7 @@ function qr_store_legal_context() {
 		'reg_no'       => esc_html( $biz['reg_no'] ),
 		'address'      => esc_html( qr_store_business_address() ),
 		'contact_url'  => esc_url( home_url( '/contact/' ) ),
-		'effective'    => '21 October 2026',
+		'effective'    => '9 December 2026',
 		'terms_url'    => esc_url( $terms_url ),
 		'returns_url'  => esc_url( $returns_url ),
 		'privacy_url'  => esc_url( $privacy_url ),
