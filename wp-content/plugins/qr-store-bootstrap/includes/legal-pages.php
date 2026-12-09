@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QR_STORE_LEGAL_VERSION', '1.0.17' );
+define( 'QR_STORE_LEGAL_VERSION', '1.0.18' );
 
 require_once __DIR__ . '/legal-content.php';
 

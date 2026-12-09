@@ -160,7 +160,7 @@ function qr_store_legal_html_terms( $ctx ) {
 <h2>7. Payment</h2>
 <p>You pay through the methods shown at checkout. Card and Instant EFT payments are processed by PayFast, a South African payment service provider. We do not store your full card number on our servers. Until payment clears, we may withhold dispatch.</p>
 <p>Through PayFast you may also be able to pay with Mobicred or a store card (RCS). These are credit products offered by Mobicred and RCS, not by {$ctx['operator']}; we are not a credit provider. Credit is subject to the provider's own approval, terms, and fees, and any credit agreement is between you and that provider. Our prices are the same whichever payment method you use.</p>
-<p>You may also be able to pay with Stitch Pay Later, which lets you pay for your order in 2 to 6 monthly instalments. Stitch Pay Later is provided by Stitch, a separate company. Stitch decides whether you are eligible and may refuse a payment plan after its own verification and affordability checks. It is interest-free when you pay your instalments on time. Your instalment plan is between you and Stitch and is governed by Stitch’s customer terms at <a href="https://app.stitch.money/terms-and-conditions" target="_blank" rel="noopener noreferrer">https://app.stitch.money/terms-and-conditions</a>. We dispatch your order once Stitch confirms the payment. Returns and refunds are handled under our <a href="{$ctx['returns_url']}">Returns Policy</a>; for orders paid with Stitch Pay Later we send the refund through Stitch and your instalment plan is adjusted by Stitch.</p>
+<p>You may also be able to pay with Stitch Pay Later, which lets you pay for your order in monthly instalments over 2 to 4 months. How long you can spread the payment over depends on your eligibility. Stitch Pay Later is provided by Stitch, a separate company. Stitch decides whether you are eligible and may refuse a payment plan after its own verification and affordability checks. It is interest-free when you pay your instalments on time. Your instalment plan is between you and Stitch and is governed by Stitch’s customer terms at <a href="https://app.stitch.money/terms-and-conditions" target="_blank" rel="noopener noreferrer">https://app.stitch.money/terms-and-conditions</a>. We dispatch your order once Stitch confirms the payment. Returns and refunds are handled under our <a href="{$ctx['returns_url']}">Returns Policy</a>; for orders paid with Stitch Pay Later we send the refund through Stitch and your instalment plan is adjusted by Stitch.</p>
 <h2 id="delivery">8. Delivery</h2>
 <p>We deliver within South Africa. For every order, delivery is <strong>R50</strong> when the cart subtotal shown at checkout is under R2&nbsp;500, and <strong>free</strong> when that subtotal is R2&nbsp;500 or more. Orders paid before 13:00 on a working day are processed the same day and sent out the following day. Typical delivery is <strong>2–3 working days</strong> after dispatch, depending on your area and the courier.</p>
 <p>Working days exclude weekends and South African public holidays. Times are estimates, not guarantees. Events outside our reasonable control — including courier disruption, severe weather, or load-shedding affecting depots — can delay delivery.</p>
@@ -450,9 +450,9 @@ function qr_store_page_html_faq( $ctx ) {
 <h2>Can I pay it off monthly?</h2>
 <p>Yes. At checkout you can choose Mobicred or an RCS store card through PayFast, or Stitch Pay Later. Mobicred and RCS credit is provided by Mobicred or the card issuer and is subject to their approval. Stitch Pay Later is provided by Stitch and is subject to its own checks (see below).</p>
 <h2>What is Stitch Pay Later?</h2>
-<p>You pay for your order in 2 to 6 monthly instalments at checkout. It is interest-free when you pay on time.</p>
+<p>You pay for your order in monthly instalments over 2 to 4 months, chosen at checkout. It is interest-free when you pay on time.</p>
 <h2>Who approves me?</h2>
-<p>Stitch, after its own verification and affordability check. The number of instalments you are offered depends on that check. Approval is not guaranteed.</p>
+<p>Stitch, after its own verification and affordability check. How many months you are offered (2 to 4) and how much you can spend depend on that check. Approval is not guaranteed.</p>
 <h2>Does it cost extra?</h2>
 <p>There are no sign-up fees and no interest when you pay your instalments on time. Late or missed payments are dealt with under Stitch’s terms: <a href="https://app.stitch.money/terms-and-conditions" target="_blank" rel="noopener noreferrer">https://app.stitch.money/terms-and-conditions</a></p>
 <h2>What happens if I return something?</h2>
@@ -460,7 +460,7 @@ function qr_store_page_html_faq( $ctx ) {
 <h2>Is it safe?</h2>
 <p>Payment happens on Stitch’s own secure page; we never see your card or bank details.</p>
 <h2>Which items qualify?</h2>
-<p>Items above the minimum amount shown on the product page (currently R100).</p>
+<p>Stitch sets no minimum or maximum order value. Whether you can use it for a particular order depends on Stitch’s check.</p>
 <p>More questions? See the <a href="{$ctx['contact_url']}">Contact page</a>, or read our <a href="{$ctx['terms_url']}">Platform Terms</a>.</p>
 HTML;
 }
