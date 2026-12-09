@@ -1,10 +1,13 @@
 === QR Store Bootstrap ===
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPL-2.0-or-later
 
 Foundation bootstrap for the store: core pages, WooCommerce options, legal pages, and Google Merchant Center feed fixes.
 
 == Changelog ==
+
+= 1.3.4 =
+* Effective date of Platform Terms, Returns Policy and Privacy Policy set to 9 December 2026 (the Stitch Pay Later clauses). Legal version 1.0.19.
 
 = 1.3.3 =
 * Stitch Pay Later terms as confirmed by Stitch support (9 Dec 2026): instalments over 2 to 4 months (was 2 to 6), depending on eligibility; no minimum or maximum order value (FAQ said R100 minimum). Platform Terms clause 7 and the FAQ updated; legal version 1.0.18 rebuilds Terms, Returns, Privacy, Contact and FAQ.
