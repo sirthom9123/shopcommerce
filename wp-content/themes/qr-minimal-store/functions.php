@@ -36,6 +36,19 @@ require_once get_template_directory() . '/inc/order-status.php';
 require_once get_template_directory() . '/inc/payfast-redirect.php';
 require_once get_template_directory() . '/inc/trust.php';
 
+/**
+ * ChatGPT (OpenAI) business profile website verification (added 11 Dec 2026).
+ * Separate from, and does not replace, the Google site verification tag printed elsewhere.
+ * Must stay in the home page <head> permanently: removing it can un-verify the profile.
+ */
+add_action( 'wp_head', 'qr_minimal_store_business_profile_verification', 1 );
+function qr_minimal_store_business_profile_verification() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	echo '<meta name="business-profile-verification" content="97Rio8ExulSuGIGGibvbLqF86RYeuAe16hnpr3MS5RE">' . "\n";
+}
+
 add_action( 'after_setup_theme', 'qr_minimal_store_setup' );
 function qr_minimal_store_setup() {
 	add_theme_support( 'title-tag' );
