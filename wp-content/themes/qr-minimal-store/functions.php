@@ -37,7 +37,8 @@ require_once get_template_directory() . '/inc/payfast-redirect.php';
 require_once get_template_directory() . '/inc/trust.php';
 
 /**
- * Google business profile website verification (added 11 Dec 2026).
+ * ChatGPT (OpenAI) business profile website verification (added 11 Dec 2026).
+ * Separate from, and does not replace, the Google site verification tag printed elsewhere.
  * Must stay in the home page <head> permanently: removing it can un-verify the profile.
  */
 add_action( 'wp_head', 'qr_minimal_store_business_profile_verification', 1 );
